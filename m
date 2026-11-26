@@ -1,91 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795235807;
-	b=zQO/kMLcGbI2Fw2o8oFafrSE80Lxj+/zS1opd/n0MR99P/0GPncxuAIl2x1qLlh+Qx45
-	 UvpS0WlXbB6g9mknvwl1aZw3UTXll4vJZZGvJSj2Y96K3XXBcDblgTv88eaw+r+igUqFy
-	 WWR6IgX5A/11kyYCM7iSmEL6QLS411c1zaFO5ZDp3M0NeN1vF17xv9nFxidZS9jbxYTxN
-	 emvC410ftXXZwK4aiSyEoQqbz92ocDiiVma/9HcIetZQDIHek2MSm1Om4anbGoDoUbjh2
-	 opxr6Wmw0Qze4pc6xA6iX8BU1yQvRNCRCQ/Uw4Z5JWiYTOURQxAByIecvyNJu5khK2A==
+	t=1795690199;
+	b=FMFlGA0KODBofSxl0oiMGPSUrah5wa/ncd9TInKKr3HxYJjtkuERRguzs9ViiTx134IE
+	 9hSBp/sT0a/oCI6wtUtVuv1990Lui0esf+V66ceMOnSoW4XKoOoog+prvUqYxjvhxJULg
+	 FDxv3Rfjvg3wPSVCBP30qpFGbVRtVUHFDfsjDREZTVSjd8DKfVxxZMhQQKBI/Rv9Z3jOm
+	 Dx0Ul3YdjBYClBb/RHirKCWHOWPQY8AxIdsL3wY1hhHki13JKPtqK0dRUGGJ9N4DcJxP/
+	 20scaw7/XVEP6+B5CidyCUrjhVLlmUoUKbyhaJfgoOdAGYcRqqBKPbOSeqtblqDjv7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795235807;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795690199;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=o+H2NfKElOKBXC0JjKSFjht+d0+DsV9I8ZA3m1AWoIY=;
-	b=BzJudMtoqM0Wgfgq/dFxmrVv+v+JvW0ylD0uABeFXwjmIQSdVDNyKV8mZCOmkaUHA3QE
-	 XCX5kncK/eH87ADCnQz05TNiu1PLXAypuO77no9FBUyBWYhy7UY6nqPLwD+rUhEsczEuv
-	 CxUf93ocbz+QmfA0i2epljELTV8hTJ5OBI2UEWFrt4poO3msqWZlFaAUeq1Zi6hGteAen
-	 wIilq75UX68Mc5acz/vw95pam+77/6ul3yyEH4R0OuOerUMauiLLdOF+0hEpXwEvTH7Qc
-	 zN79r9xSiG1VmJnSro1eKmGCUOglQ3nQ2bzCuvng2mGsWyCUzbfsVhLfLCg14Yh5/Vg==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=HKsMEH8dY6nrgiSxIOyCac2CumphTo4mC8nhOJyOu4Y=;
+	b=vGrf1+84YW7OMVdnz2il7YiiBmIlY+/NHWIP3Dg/5BIxk+qdQxbXiV1PNNwFGSQS+fza
+	 iP3XKLrCcyAgOsqJHKVcHxmGFNmDwPd+PUbG56u2Qa/N2cfamSYHVp46dwB+KllwGwUsj
+	 H1I8HtfwvTxHrZTJmLIckGFfPlNhGKxPXO+i7OVEojdfUcTQapxhZAkUMQcfpmECiVru4
+	 kxTLDkgDb1BNjLMMR/8J57+qcYCUlxN63V038JnTWbhrM7igLO6ouNngV92kf6POgt7Xu
+	 3LqTObszzc4lBPInZKDfE0ZcteMQiOHGLI2BgcOnMwDXi3Wz55Htr368z9ZhExnAvIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B4AaHr6N;
-	arc=none smtp.remote-ip=209.85.210.178
-Received: from mail-pf1-f178.google.com (mail-pf1-f178.google.com [209.85.210.178])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=icFuVbhW;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69E8C606A6BE
-	for <linux-hexagon@vger.kernel.org>; Sat, 21 Nov 2026 04:36:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69E8C606A6BE
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABB5B606A31E
+	for <linux-hexagon@vger.kernel.org>; Thu, 26 Nov 2026 10:49:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABB5B606A31E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B4AaHr6N
-Received: by mail-pf1-f178.google.com with SMTP id d2e1a72fcca58-8b612fd74e1so644234b3a.0
-        for <linux-hexagon@vger.kernel.org>; Fri, 20 Nov 2026 20:36:45 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=icFuVbhW
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bb6756bb1cso4566995e9.2
+        for <linux-hexagon@vger.kernel.org>; Thu, 26 Nov 2026 02:49:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795235805; x=1795840605; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1795690197; x=1796294997; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=o+H2NfKElOKBXC0JjKSFjht+d0+DsV9I8ZA3m1AWoIY=;
-        b=B4AaHr6NAFhJE+gsr+4lW5bFXKF4YN52dzHhclfshdB1jX3ZGcUCkEnMKN3t1Qikw+
-         v2YBskK55JDi+Snn2vO/VuDyzFMlk6z34eO+KIvV+VZZvGMEY0xE1UcdwzV50wZHWtEh
-         8rvVHbbHo9hKuZfIpDNDlZ1sR7qvPmFnUZsppnUUuui6qNMmewO1amcdsrthF2mmkX6c
-         SJmRVi4nZYE4rVxoUWbs/KREgWybQFbmtI+nJ1JbYDieDaEqh5bdsV5jYpCDlgZhi/+I
-         wrFww9Q+OoN3X5e0IHX3zQUPhIpbp/6b5YQKORpdCTEUrease7gEuysXiF7pIzyTPeD6
-         J+CA==
+        bh=HKsMEH8dY6nrgiSxIOyCac2CumphTo4mC8nhOJyOu4Y=;
+        b=icFuVbhW7SCowMEaY8foQXc6Ug6hI8KSnNsaFcg/6KdBJFOmddE8aDaHxZpRDhlF5d
+         pdCyiKoeaYhqNvnn2OYZU6PxTECwhS1dWoN95OnR7qEEAlCD/6u2rnhWs0q7JQQVwlON
+         2pjp8pjPlJA69x9bpB/TWwLwYZ0evpeNKwcu7+i57E0CfzR1pFXE4VYZssUGYxT2OMWj
+         fJM7hVJjfd7Rm2ROSXN6MJOXhsrqvhg0q7Z8iCLK8x2wbWqBG8XECbwj5WGTU8//ewey
+         8j10Ny3qqoVtCHbuqTZPh69p+7y5VilrNy1BqYZFdax2eFo3hYidsPapThvHQnH6KI9b
+         /Kcw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795235805; x=1795840605;
+        d=1e100.net; s=20260707; t=1795690197; x=1796294997;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=o+H2NfKElOKBXC0JjKSFjht+d0+DsV9I8ZA3m1AWoIY=;
-        b=T3YqfbjEpUD1+2LXRXL8BPs700WoSGNZixWSaXw1aFDmPqGnXdBWKVmhK18u5J659N
-         3cXzapxSfiGboeXeawuGlDlfU6NeRsX7UMo64vXlhvIErmmF7J2GWhFdNcSmrnUFcTYj
-         0UGGzlUV8HXn/diG+yX0VA+8OS5hJw5r3ZkMy/bN884V6fEFL6GtnKIlegjZZUCVIBXJ
-         d+iqGhIhlhAOCKM+8XuV9kSGzrnvf/feLhwnrbq+N5spl1JtagASVniXDLt4Nk2VUqrk
-         dMrtvEaOmSFuRnmD84TwytcIQvAGvfCePxnz2zszYJtA8qIH47onn8FLGRBjnfW7pkc0
-         /hYA==
-X-Gm-Message-State: APuU4Z/wcZ6kXEW178DL0hGPLs9EMA0iJjwAUNn/09VfD5KZzX2WPLPZ
-	uhPLifsYbCMgVNgcT64CN2M67l2VsiH2jj3aikb+qY/gg3M8Uy50R0oc
-X-Gm-Gg: AZFdTZeMKBr9xAb3bNJm59SIr/sQukhBu5JjJRDZbQ6rFbOopTginGMmByBTluSb03j
-	AEmJqGE1GorY7lezRVkZmgwBs2BwPfasdI8iVidolFC/RlpAxtzpEpJSH+yC8+jAPnpsaFd/sDy
-	NwM+5+D3WYsj1OsK8vee3tPQJmfeQcWBj9GMpAJzzGRIeen/VPiLa402ujQWWwYw2JZoB7F/lOV
-	jypjXPflV7fdHSHYbcl1xwPR2U6sZIkzLNZb0fWPtKE8MvrfDZPAtnF6zEcMBuwYFPn6YvxeXf5
-	e0A9etszCEeIvfwUftFA4tSPqgKheSngbqx0TN9s+yBhbo8TSc5OWlxdMyojfbdaONdKmq2Tw52
-	zN99JQtINdcK2K0AOyQVZdTp8CSF/Hdi9TRQDbYTO9EJAudHRWxqqquZcH0gGmeDRCAEG+Ibksd
-	wumWp+AYbPO+oCDJOgX0x8UIrDxm+4hMAHxxET2x8+cNk1Kyj9rk50YW2U8HasfA1VIvrpgntMy
-	ibzLHOK9FEBxoxWQ5qsucmQ0zjtO5sZgPX5MsTKuxUomb3yh31AcL0rmIykEq67qAfSdgyhoWOs
-	y4B+L4W6QodUrMkxixKcgZRm7Q54+/zGH9fp5rf+0s1BAKU6GAy75qY=
-X-Received: by 2002:a05:6a00:2d28:b0:880:5fe5:a818 with SMTP id d2e1a72fcca58-8c87d80b5f6mr4598926b3a.59.1795235804614;
-        Fri, 20 Nov 2026 20:36:44 -0800 (PST)
-Received: from arm-a100.. ([140.112.28.118])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c872e45eccsm2367221b3a.31.2026.11.20.20.36.41
+        bh=HKsMEH8dY6nrgiSxIOyCac2CumphTo4mC8nhOJyOu4Y=;
+        b=bYnYOCglCDoWqIj6c7yhTkt/8+NqKRWGSYITsCwHD9DjT0IWy5uaLTp28fDSzhe7PD
+         ML54FUTA+JWyGPpfrjbCiWkYeAcq3eC13pAwDQcF819dTfbS3XHTriIPwTe+lRPbEzny
+         FORzlhZrQpkVaYwK3wsu+u+/fTRh3S0d2AaWpaWICDP5gt3drrY3XnM3jy3fIt8BmwjF
+         MiqDbQN6xpCGqSFKouOtZwXI16ftiZhiqhGpHqcxNrFTsxgptBSA8NFvwac5jt0G6ZcG
+         UBz0qsG9B3/3zMPuq+Nt64NxXFkIR31kyadNtnmvnnh39qcyoWtZyf2eI8EtZxutPLin
+         FrSA==
+X-Forwarded-Encrypted: i=1; AL+hErFSmAKq6XRANo/H7tLjitiD4ZkV/FeHyTyFIEmPppz8y6ROAOX60p1lRSwfzjnag88PgCtvy7/BwCzX2IUQ@vger.kernel.org
+X-Gm-Message-State: APuU4Z98ppLTi4S6H5NZziWbWvROQFETLVzpIU5dBE1151CraXnWaXvY
+	Rn5JjPzGZu2rS7GE6ccSapZokMDR6bx+NptO0MX1FRw+pu9novakdxU3TM6IXnal
+X-Gm-Gg: AZFdTZcvrfUi2Vnuas4HnBCpo5Od7s4PlEiZQGENMqWoQH1BOHsH7eRHlB8qOTvBSu7
+	0ylrMDhiTSKHjAdFBSmI82gPET7rRfknr54tpVoFpSyqgkZS7ns1PPEq3wwq3tFWAGxtuY8mIl7
+	N8Hd7QZ0GlLE1fBzGf0ns99SJwB+4wE6reIOvWHf0B3zjFGGJAZHlXYOJKmjgL/R/MfkloFIJES
+	8VjD4dt7e3T9pqS7HkY9j+YXC1/Y0rw9yERuhXmvl8dHZYqRmJjijldp0dKHiPvkW86uLPKciu6
+	Obzz+pEx0pqWxfa4IYFxmn0NP2PRzfMyg1mTzwH8kBFzMW/d8Y77Hyf/JTDI591aS+Q3rlR4t7T
+	zt9IFN7Em7DtSCM32E8hlG22zicbcaN1zfLwatrvfvtkbJRDap6ALZfuvZFfGN5IECBebjUdbrj
+	Dz9RZ78mLRrxbz+o5cys0MSmJNlq2kkvHF+WAwPHswzmZElibx3Ls8RDuDq/Yi3g16oSHtDcYgB
+	ou9a1/zfqHT1tCOz0vXDr/4SGNKhyq5nlrYJCzciSJkUyqJWB0Xp6v1itGt2O9D9esHq5F0mA+J
+	Hspjl+iE2Kt4w5ZwW2PjB2SVyXhQ7UFuzIc8wXMnPKtkjeH65rcLszIsc0N9Fj3mEn6CpH+mf31
+	MDr7T67RYayoiAq1MkkI8IlTDQ552j0ZWV/uLqSoMWw==
+X-Received: by 2002:a05:600c:1113:b0:4bb:a9f6:8bbe with SMTP id 5b1f17b1804b1-4bba9f68bc2mr37087675e9.0.1795690196814;
+        Thu, 26 Nov 2026 02:49:56 -0800 (PST)
+Received: from thomas-precision3591.paris.inria.fr (wifi-pro-83-006.paris.inria.fr. [128.93.83.6])
+        by smtp.googlemail.com with ESMTPSA id 5b1f17b1804b1-4bb884c3063sm585028225e9.15.2026.11.26.02.49.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 20 Nov 2026 20:36:43 -0800 (PST)
-From: Tzu-Ching Yang <shingekinocore@gmail.com>
-To: Brian Cain <bcain@kernel.org>
-Cc: linux-hexagon@vger.kernel.org,
-	Nathan Chancellor <nathan@kernel.org>,
-	llvm@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Brian Cain <brian.cain@oss.qualcomm.com>
-Subject: [PATCH] hexagon: constant-extend head.S calls to out-of-file symbols
-Date: Sat, 21 Nov 2026 12:36:36 +0800
-Message-Id: <20261121043636.1296130-1-shingekinocore@gmail.com>
-X-Mailer: git-send-email 2.34.1
+        Thu, 26 Nov 2026 02:49:56 -0800 (PST)
+From: Thomas Fourier <fourier.thomas@gmail.com>
+To: 
+Cc: Thomas Fourier <fourier.thomas@gmail.com>,
+	Brian Cain <bcain@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>,
+	linux-hexagon@vger.kernel.org (open list:QUALCOMM HEXAGON ARCHITECTURE),
+	linux-kernel@vger.kernel.org (open list)
+Subject: [PATCH] hexagon: time: prevent release of not requested region
+Date: Thu, 26 Nov 2026 11:49:07 +0100
+Message-ID: <20261126104914.32285-2-fourier.thomas@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-hexagon@vger.kernel.org
 List-Id: <linux-hexagon.vger.kernel.org>
 List-Post: <mailto:linux-hexagon@vger.kernel.org>
@@ -97,104 +100,31 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Brian Cain <brian.cain@oss.qualcomm.com>
+time_init_deferred() calls release_mem_region() on region
+rtos_timer_device.resource which is rtos_timer_resources which is
+statically defined.
 
-Every call in head.S before this point targets a symbol defined
-elsewhere: __vmnewmap and __vmsetvec in vm_ops.S, memset in lib/, and
-start_kernel in init/main.c.  The distance to each is whatever the
-linker happens to lay out, not something the assembler can bound at
-compile time.
+Drop the release_mem_region().
 
-The ld.lld versions used during this port have had bugs in exactly this
-area -- miscalculating a compact PC-relative call's relocation range,
-and not always synthesizing a trampoline when a call genuinely didn't
-reach -- so a call that link-checks fine today is not a guarantee it
-still will after the next relayout or the next linker. Constant-extend
-all five so the encoding carries the full address and neither of those
-failure modes is reachable, independent of link layout or which lld is
-in use.
-
-Without this, allmodconfig does not link with LLVM 17 and 18, as
-ld.lld before 19.1.5 checks R_HEX_B22_PCREL against 2 MiB instead of
-8 MiB [1] and the first four calls span 2.14 to 2.15 MiB in v7.4-rc1
-with LLVM 17.0.1:
-
-  ld.lld: error: vmlinux.a(arch/hexagon/kernel/head.o):
-  (.init.text+0xd4): relocation R_HEX_B22_PCREL out of range: 2242552
-  is not in [-2097152, 2097151]; references '__vmnewmap'
-
-Link: https://github.com/llvm/llvm-project/commit/64e3466fd09e [1]
-Link: https://lore.kernel.org/all/20261119054908.2988120-1-shingekinocore@gmail.com/
-Signed-off-by: Brian Cain <brian.cain@oss.qualcomm.com>
-[tzuching: rebase onto hexagon-fixes, describe the allmodconfig failure]
-Tested-by: Tzu-Ching Yang <shingekinocore@gmail.com>
-Signed-off-by: Tzu-Ching Yang <shingekinocore@gmail.com>
+Signed-off-by: Thomas Fourier <fourier.thomas@gmail.com>
 ---
-Brian, as you agreed in your reply to my report, this is 09df35bd9d9f
-from your hexagon-qemu-virt branch rebased onto hexagon-fixes
-(0304683b4c43). The five changed lines are the same as yours; only the
-context differs. I added the allmodconfig paragraph with the error
-message and the two Link tags; please edit or drop them as you see
-fit.
+ arch/hexagon/kernel/time.c | 3 ---
+ 1 file changed, 3 deletions(-)
 
-I did not add a stable tag; you may want to add one, as v7.3.4 fails
-in the same way and v6.18.63 with LLVM 17.0.1 only. The patch applies
-to both, and to v7.4-rc1 and next-20261113.
-
-On each of these trees and on hexagon-fixes, the patch gives the
-head.S I tested for the report linked in the changelog.
-
- arch/hexagon/kernel/head.S | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/arch/hexagon/kernel/head.S b/arch/hexagon/kernel/head.S
-index 908ffece9132..cdd14403491b 100644
---- a/arch/hexagon/kernel/head.S
-+++ b/arch/hexagon/kernel/head.S
-@@ -119,7 +119,7 @@ ENTRY(stext)
- 	 * vm_ops.S
- 	 */
- 	r1 = #VM_TRANS_TYPE_TABLE
--	call	__vmnewmap;
-+	call	##__vmnewmap;
+diff --git a/arch/hexagon/kernel/time.c b/arch/hexagon/kernel/time.c
+index 05c5d6c96d96..b6d844b2c1ef 100644
+--- a/arch/hexagon/kernel/time.c
++++ b/arch/hexagon/kernel/time.c
+@@ -175,9 +175,6 @@ static void __init time_init_deferred(void)
+ 	/*  ioremap here means this has to run later, after paging init  */
+ 	rtos_timer = ioremap(resource->start, resource_size(resource));
  
- 	/*  Jump into virtual address range.  */
+-	if (!rtos_timer) {
+-		release_mem_region(resource->start, resource_size(resource));
+-	}
+ 	clocksource_register_khz(&hexagon_clocksource, pcycle_freq_mhz * 1000);
  
-@@ -155,12 +155,12 @@ __head_s_vaddr_target:
- 
- 	r0 = r24
- 	r1 = #VM_TRANS_TYPE_TABLE
--	call __vmnewmap
-+	call ##__vmnewmap
- 
- 	/*  Go ahead and install the trap0 return so angel calls work  */
- 	r0.h = #hi(_K_provisional_vec)
- 	r0.l = #lo(_K_provisional_vec)
--	call __vmsetvec
-+	call ##__vmsetvec
- 
- 	/*
- 	 * OK, at this point we should start to be much more careful,
-@@ -195,7 +195,7 @@ __head_s_vaddr_target:
- 	{ r0.H = #HI(__bss_start);           r2.h = #HI(__bss_stop); }
- 
- 	r2 = sub(r2,r0);
--	call memset;
-+	call ##memset;
- 
- 	/*  Set PHYS_OFFSET; should be in R25 */
- #ifdef CONFIG_HEXAGON_PHYS_OFFSET
-@@ -205,7 +205,7 @@ __head_s_vaddr_target:
- #endif
- 
- 	/* Time to make the doughnuts.   */
--	call start_kernel
-+	call ##start_kernel
- 
- 	/*
- 	 * Should not reach here.
-
-base-commit: 0304683b4c43048082483e9445fdd0691d088431
+ 	/*  Note: the sim generic RTOS clock is apparently really 18750Hz  */
 -- 
-2.34.1
+2.53.0
 
