@@ -1,78 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797460789;
-	b=YKPGSICAjUeV4T1+njnwWpfR3hGo98Zobg2JGkk59+0GC+8fpicQvVOv4k1oYsrs1H+b
-	 qJjv2nobQSKlVnFgZ6VeYqag0iekkvT2t4M2FmhzFUJ3XiMtu/3S1K94CQfDU5E4P+miI
-	 DpZRZtvTdIvRqfAnoGy2mRNSosfjez4yVjj9+WMRXaM4+PLcG6AuuMb6mdNu70S9ul6Xw
-	 lpYY36tcF7YlSmmGLVpEIl4AZxKXMEPt9PeG4yESp7iKOzWTGRLgdqJ49uIC/xzZGqLYg
-	 WMIRhDILUHtvqxI68/xgS/x8yW4s4XZMJuy57Xij9XZmiV2oFEmsnaR/R7QAYVBZbhQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797460789;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=FK/xD8G8sEEdntMioGIGlfKW6Btce7Q+mhJpBLGbmf0=;
-	b=bWKmGUn41xO0hs6/yXixuZmuCA38UjHLok0ja9fYAWiIAJrNvfpECtcxywh0hWBC4YLm
-	 PIP0CYKvFcMzHIoV3SiH3NgTdiOhmbFGSqGeyS8yvpVNvRwUtDNWeHdOZl61d9tS2tN+a
-	 VWfMCF26tXfRfiX4gxOkXQoCamSAY0k2TTPIAXIBSwvTLXsQi+CEZNfaF41vUIs7I6dWC
-	 TxJHUQDPPcDN+mqu5pkq/E4nndukfPfCiJovvBJswvKnAhUGtVzlJgv5gI+ZwfkJ9Ln5B
-	 R0hqaTPzKIGStx01ocmZfRShU9rQx++icdhXr2sDcRDLlmW/EjFcBwUEYp3lXkA/imQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dlb7bEOy;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797643926;
+	b=mIoFFazGCq2K3txHDQ7QLP4/NthxF9yNYSB+/ptdD0HlIJE2KXE26G+8OyqlUjUCnwrp
+	 6HJfnVvZsdSbktfN/xof3hsVtQS7PVgko3AS915W+Y3o/ZyHrvbrZ3GAoEPdiP9GlPrT2
+	 Yx1J4j6XTvRDL8a9GzRwnR2yC5Ms3jGqgENGERiU/V7y8aPW5kNTEBYdscAxh/9FrGvzc
+	 WqBQT3RvRMW7yPhm9ZpEFqrYdpJPVUyshGz3KAMZcnoT2Vuap8IO/Txsv80daQNcUhMpf
+	 UCHMaKtcb07oNugQgVQfaScHn7GURinE/WVAxIT/BAdK2gwCJWxrJCgamt9xIAIfUqg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797643926;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=rbyLcqyySfnMW88NMct8rvY0Ivre0Rh0l5Z401Bfo/I=;
+	b=sqGfpr79DDGe4UhhXOppBagXFvjXcMtjyz0GTLGT7BnSyjgZ0nvoHS2gQ8Qz5ZTEsdM3
+	 w8Y7Xmsh34QfFEo3sbIPUkhzhiG8BPlJevuc8HGhkCEX+gUMwW5sU65vksh9R3yynbKb2
+	 2fcxPApZD6y5P1X8K4jhFbr/jXmHs+6LidDQWzoJOf6i2I2wGImj/EN/7K1JzhGAgVz2f
+	 1FuLDzNdAxuHQ+JXhn9OmDwXhEUlJZmwas9AB813HPtB1Oy5Nls9l09s0oBoKec15XCpo
+	 bofHbXPWOWkgMn0D8UrT3MORGywCm4T1Ix6iNEsKCfPKejZ2umH3nJBQg3hxCA77hJA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UxHd8y1Z;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D702606A320;
-	Wed, 16 Dec 2026 22:39:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5AD3606A32D
+	for <linux-hexagon@vger.kernel.org>; Sat, 19 Dec 2026 01:32:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dlb7bEOy
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797460788;
-	b=3uDmPmTzlj6nTGFTsJOk0TFpLJtObm3Z1G5ZfV06Q/muFRvuEi2mzhtExVgSoB/RsFME
-	 JS7PY0mv8hkl9+RhpjwQTn/EDbgHe7yZFSOThWIe0UTfQTJAwg0wP9nXePon4l63brtMa
-	 eFEGIJYnZjCZfRdYDGfGOafYeHqYoGTma0wLqylDkeR+VE7Wi+sy9HPrqinTq2kWdSM3U
-	 5RvQxktcitRoXNEo+uxvTuJiTXBbGREGRxpJ/rUIRYnQR11jmiVzuy4Sscm3fhRcHqqN6
-	 blXnhuNsPzn8a/hgoPGp8PhxTnxVQrZwCDDa+K3xkfB50YIWJVINbDcSZN1HNZeqS9A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797460788;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=FK/xD8G8sEEdntMioGIGlfKW6Btce7Q+mhJpBLGbmf0=;
-	b=CVGkkc4nRjx0yz90HgWOxWbOyDGqPAcBlcpMkr2CO9aXGGN4R/ShLI1fJwRLQX04lGF/
-	 ERzqhnqtzk+ANGNxgPnCwhWbS/zQXf2ejfaKOtuLUMTlg2dEwVjzWwSlz1Oy1VZxqiW/y
-	 iUfAlNMSnJQ/2hQBPAmdQmheJT+tgq3r2vTPNWS5HpE1kbjpN7RagLwl4UfIoVA7O2Smb
-	 PLv0WsyG9Mp17u0vBPX9P6hZkr2kEUiUuqPVHDq1sRPgyrM2IkbvfhppI/nEc3btmC3TM
-	 F8r7G+wweqprUrw0pOYTxVRmr9bRtqMNhc2iUaid9s1KfFTGyZmqRfzHc4HcSDkP5gw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 3A16D1F00936;
-	Wed, 16 Dec 2026 22:39:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UxHd8y1Z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D4B01F000D9;
+	Sat, 19 Dec 2026 01:32:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797460788;
-	bh=FK/xD8G8sEEdntMioGIGlfKW6Btce7Q+mhJpBLGbmf0=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=dlb7bEOy86CjX53XK6no5aOPhgfcVVa2qcZqiTnvpwpm7Dyrwg4QIMYkvm5wJH5Lu
-	 BbhWvOwVmnwNv73gNnOI/XnlSbvIjt3ng2KX/2bOfeqO3ksp1clT0ozkUP+IIR6GDO
-	 IV2bGO/O0WF37GYudmIr5VZ7NDoScgPuL1OOVclkyGhB3ox0DquY519DvvSDdeAtvf
-	 5MJYxuLFERG5sL1u+KlfbpSq6aobpcWKk8u3LrtCo1s0h8NfOi/ti+DKbN64oeWXDF
-	 s2dk6iwH/nItUjK/D/AG0xrACDnyjDxcx9DEzFJ8qRWYxucGdoSbt9OFNUm05XSIOZ
-	 7huO9THSs8kMA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id AD7C65492F;
-	Wed, 16 Dec 2026 22:39:47 +0000 (UTC)
-From: Zijie Zhao via B4 Relay <devnull+zzjas98.gmail.com@kernel.org>
-Date: Wed, 16 Dec 2026 16:39:48 -0600
-Subject: [PATCH] hexagon: Check for allocation failure in pgd_alloc()
+	s=k20260515; t=1797643926;
+	bh=rbyLcqyySfnMW88NMct8rvY0Ivre0Rh0l5Z401Bfo/I=;
+	h=Date:From:To:Cc:Subject:Reply-To:References:In-Reply-To;
+	b=UxHd8y1ZVoZTLA2EyoItQMFkTxjRFDNWi++T1Wj3/C1LZXCNltugSfJdU7HDhFpSH
+	 hSIWpbh9KmUmV7YWtnxovFg81CTp8r2BqZ9hACtYU/XhE5DNLP0GhmsCdY7nHAN2RR
+	 dpVQyOpNyqgcUZa5UwO+APxWFxVSjjSoOD+DJHz4arhgjmK6NxrhZMeVGCUcY28vzQ
+	 QMqDrDlmWpEwcCwmFm3vqCdS03HAjrI1QKiiST2qsz/UnvnakKBW1MTwmf3v1FmSC/
+	 ziAI2B9qP52UbWUWO1DUhLxuMcs0qj5IFMXo0xdDfRWI5OLMXzCbBh/78EKXRocRw4
+	 EzWUVrbvmn53g==
+Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
+	id E1D26CE0503; Fri, 18 Dec 2026 17:32:05 -0800 (PST)
+Date: Fri, 18 Dec 2026 17:32:05 -0800
+From: "Paul E. McKenney" <paulmck@kernel.org>
+To: Chung-Wei Lan <zwwe1f@gmail.com>
+Cc: Brian Cain <bcain@kernel.org>, linux-hexagon@vger.kernel.org,
+	Arnd Bergmann <arnd@arndb.de>
+Subject: Re: [PATCH] hexagon: emulate 1-byte and 2-byte cmpxchg()
+Message-ID: <d97f90fa-6480-4fbe-acec-ccf3709beb28@paulmck-laptop>
+Reply-To: paulmck@kernel.org
+References: <20261214200233.160385-1-zwwe1f@gmail.com>
 X-Mailing-List: linux-hexagon@vger.kernel.org
 List-Id: <linux-hexagon.vger.kernel.org>
 List-Post: <mailto:linux-hexagon@vger.kernel.org>
@@ -82,74 +60,138 @@ List-Unsubscribe: <mailto:linux-hexagon+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hexagon+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261216-kbug-l2992-v1-1-e887a09be428@gmail.com>
-X-B4-Tracking: v=1; b=H4sIADMTI2sC/yXMQQ5AMBBA0avIrDVpJ9GkriIW1JRBSlpEIu6uW
- L7F/xdECkwRyuyCQAdHXnyCyjOwQ+N7EtwlA0rUCpUWU7v3YkZjUMgCHWIjyRkDKVgDOT6/WVX
- /jns7kt3eA9z3A4yKDE5uAAAA
-X-Change-ID: 20261216-kbug-l2992-052f22a0ef99
-To: Brian Cain <bcain@kernel.org>
-Cc: Arnd Bergmann <arnd@arndb.de>, linux-hexagon@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Zijie Zhao <zzjas98@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797460787; l=1440;
- i=zzjas98@gmail.com; s=20261209; h=from:subject:message-id;
- bh=SpJ5smtG3dCRoJ6KzErUxMdlzThlW0Wb4OOipwJblBI=;
- b=B1ShzB4ppdjFVL30TR6m/cK3uN2Xr4xBXXPUEP/VpemmGBvT//By9FYOosoX4r8kq3B56kea1
- 8IwExigF1ipD6UjdVcDgWwl7v/7M82Yt4e7klIugJ7p2QRPVN04qhs6
-X-Developer-Key: i=zzjas98@gmail.com; a=ed25519;
- pk=HjBxYGLAafapgD/ZkFAPuZPQft4Em3KsG+24pbfhdm4=
-X-Endpoint-Received: by B4 Relay for zzjas98@gmail.com/20261209 with
- auth_id=1816
-X-Original-From: Zijie Zhao <zzjas98@gmail.com>
-Reply-To: zzjas98@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261214200233.160385-1-zwwe1f@gmail.com>
 
-From: Zijie Zhao <zzjas98@gmail.com>
+On Tue, Dec 15, 2026 at 04:02:33AM +0800, Chung-Wei Lan wrote:
+> arch_cmpxchg() always does a 32-bit memw_locked at ptr, whatever the
+> size of *ptr. For a 1-byte or 2-byte object, the compare then includes
+> the bytes that follow it. If they are not zero, nothing is stored, but
+> the return value, truncated to the size of *ptr, equals old, so the
+> caller sees a successful exchange. If ptr is not 4-byte aligned, the
+> access is also misaligned.
+> 
+> An allmodconfig build has four callers like this. Each records the
+> first I/O error with cmpxchg(&status, 0, error) on a 1-byte
+> blk_status_t (blk-crypto-fallback, fscrypt, XFS and btrfs), so on
+> Hexagon the error can be lost. Sashiko found the problem on a new
+> 1-byte cmpxchg() in the NVMe host driver, queued for 7.5.
+> 
+> Do what ARC does: select ARCH_NEED_CMPXCHG_1_EMU and dispatch on the
+> size, with cmpxchg_emu_u8() for 1 byte, cmpxchg_emu_u16() for 2 bytes,
+> the existing memw_locked sequence for 4 bytes, and a build error for
+> any other size.
+> 
+> Fixes: 99a70aa051d2 ("Hexagon: Add processor and system headers")
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Closes: https://lore.kernel.org/r/sashiko-outbox-267323@kernel.org
+> Signed-off-by: Chung-Wei Lan <zwwe1f@gmail.com>
+> ---
+> Tested with a userspace program under qemu-hexagon 10.2.1, built with
+> clang 21.1.8, that includes the macros from asm/cmpxchg.h and
+> lib/cmpxchg-emu.c. It checks a bool at offsets 0 and 2 of a word, a u8
+> at offset 3, a u16 at offset 2 and a u32. Before this patch 6 of its
+> 19 checks fail: the bool, u8 and u16 cases report success but store
+> nothing. With it all 19 pass. I can send the program if it helps.
+> 
+> With LLVM=1, defconfig with the four callers enabled links, and
+> blk_crypto_fallback_encrypt_endio() calls cmpxchg_emu_u8(). allmodconfig
+> builds without warnings except the existing clone3() #warning in
+> kernel/fork.c, which CONFIG_WERROR turns into an error. The four
+> callers were found by building allmodconfig with
+> _Static_assert(sizeof(*ptr) == 4) in arch_cmpxchg(). Not tested on
+> hardware or in a full-system emulator.
+> 
+> checkpatch says 'new' is not used in __arch_cmpxchg32(); the lines that
+> use it are outside the diff context.
+> 
+> Claude Code (Claude Opus 5.5, an AI coding assistant) found the
+> callers, and wrote the patch, this changelog and the test, after I
+> asked it to fix what Sashiko reported. I reviewed them.
+> 
+>  arch/hexagon/Kconfig               |  1 +
+>  arch/hexagon/include/asm/cmpxchg.h | 35 +++++++++++++++++++++++++++++-
+>  2 files changed, 35 insertions(+), 1 deletion(-)
 
-pgd_alloc() copies swapper_pg_dir into the page returned by
-__pgd_alloc() without checking it for NULL. When the allocation fails
-during fork() or exec(), this writes through a NULL pointer.
+Acked-by: Paul E. McKenney <paulmck@kernel.org>
 
-Return NULL if the allocation fails, so that mm_alloc_pgd() returns
--ENOMEM.
-
-Found by a static analysis tool.
-
-Fixes: a7e79840991e ("Hexagon: Add page table header files & etc.")
-Signed-off-by: Zijie Zhao <zzjas98@gmail.com>
----
-The fix and the changelog were drafted with AI assistance (Claude Code,
-with a second review by OpenAI Codex), then reviewed by the submitter.
-
-Testing:
-- Compile-tested only for hexagon (kernel/fork.o, clang 14 with the
-  minimum-version check bypassed); not run on hardware.
-- checkpatch.pl --strict: no errors or warnings.
----
- arch/hexagon/include/asm/pgalloc.h | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/arch/hexagon/include/asm/pgalloc.h b/arch/hexagon/include/asm/pgalloc.h
-index 937a11ef4c33..20f639f214c7 100644
---- a/arch/hexagon/include/asm/pgalloc.h
-+++ b/arch/hexagon/include/asm/pgalloc.h
-@@ -23,6 +23,8 @@ static inline pgd_t *pgd_alloc(struct mm_struct *mm)
- 	pgd_t *pgd;
- 
- 	pgd = __pgd_alloc(mm, 0);
-+	if (!pgd)
-+		return NULL;
- 
- 	/*
- 	 * There may be better ways to do this, but to ensure
-
----
-base-commit: 7e1392a42ea288d70a266f6553fe06f57f8647ea
-change-id: 20261216-kbug-l2992-052f22a0ef99
-
-Best regards,
---  
-Zijie Zhao <zzjas98@gmail.com>
-
-
+> diff --git a/arch/hexagon/Kconfig b/arch/hexagon/Kconfig
+> index b48491140013..cba28baaa4dd 100644
+> --- a/arch/hexagon/Kconfig
+> +++ b/arch/hexagon/Kconfig
+> @@ -7,6 +7,7 @@ config HEXAGON
+>  	select ARCH_32BIT_OFF_T
+>  	select ARCH_HAS_DELAY_TIMER
+>  	select ARCH_HAS_SYNC_DMA_FOR_DEVICE
+> +	select ARCH_NEED_CMPXCHG_1_EMU
+>  	select ARCH_NO_PREEMPT
+>  	select ARCH_WANT_FRAME_POINTERS
+>  	select DMA_GLOBAL_POOL
+> diff --git a/arch/hexagon/include/asm/cmpxchg.h b/arch/hexagon/include/asm/cmpxchg.h
+> index e6114e713db9..de6ffc7364db 100644
+> --- a/arch/hexagon/include/asm/cmpxchg.h
+> +++ b/arch/hexagon/include/asm/cmpxchg.h
+> @@ -8,6 +8,9 @@
+>  #ifndef _ASM_CMPXCHG_H
+>  #define _ASM_CMPXCHG_H
+>  
+> +#include <linux/build_bug.h>
+> +#include <linux/types.h>
+> +#include <linux/cmpxchg-emu.h>
+>  #include <asm-generic/cmpxchg-local.h>
+>  
+>  /*
+> @@ -51,9 +54,12 @@ __arch_xchg(unsigned long x, volatile void *ptr, int size)
+>   *  see rt-mutex-design.txt; cmpxchg supposedly checks if *ptr == A and swaps.
+>   *  looks just like atomic_cmpxchg on our arch currently with a bunch of
+>   *  variable casting.
+> + *
+> + *  memw_locked loads and stores 32 bits, so this is only right for
+> + *  4-byte objects; arch_cmpxchg() below emulates 1 and 2 bytes.
+>   */
+>  
+> -#define arch_cmpxchg(ptr, old, new)				\
+> +#define __arch_cmpxchg32(ptr, old, new)				\
+>  ({								\
+>  	__typeof__(ptr) __ptr = (ptr);				\
+>  	__typeof__(*(ptr)) __old = (old);			\
+> @@ -74,6 +80,33 @@ __arch_xchg(unsigned long x, volatile void *ptr, int size)
+>  	__oldval;						\
+>  })
+>  
+> +#define arch_cmpxchg(ptr, old, new)					\
+> +({									\
+> +	__typeof__(ptr) _p_ = (ptr);					\
+> +	__typeof__(*(ptr)) _o_ = (old);					\
+> +	__typeof__(*(ptr)) _n_ = (new);					\
+> +	__typeof__(*(ptr)) _prev_;					\
+> +									\
+> +	switch (sizeof(*(_p_))) {					\
+> +	case 1:								\
+> +		_prev_ = (__typeof__(*(ptr)))cmpxchg_emu_u8(		\
+> +			(volatile u8 *__force)_p_, (uintptr_t)_o_,	\
+> +			(uintptr_t)_n_);				\
+> +		break;							\
+> +	case 2:								\
+> +		_prev_ = (__typeof__(*(ptr)))cmpxchg_emu_u16(		\
+> +			(volatile u16 *__force)_p_, (unsigned long)_o_,	\
+> +			(unsigned long)_n_);				\
+> +		break;							\
+> +	case 4:								\
+> +		_prev_ = __arch_cmpxchg32(_p_, _o_, _n_);		\
+> +		break;							\
+> +	default:							\
+> +		BUILD_BUG();						\
+> +	}								\
+> +	_prev_;								\
+> +})
+> +
+>  #define arch_cmpxchg_local(ptr, o, n)					\
+>  	((__typeof__(*(ptr)))__generic_cmpxchg_local((ptr),		\
+>  			(unsigned long)(o), (unsigned long)(n), sizeof(*(ptr))))
+> 
+> base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+> -- 
+> 2.53.0
+> 
